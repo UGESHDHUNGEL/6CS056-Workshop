@@ -2,6 +2,7 @@
 <html>
 <head><title>Create Student</title></head>
 <body>
+<x-navbar />
 <h1>Create Student</h1>
 
 @if($errors->any())

@@ -2,6 +2,7 @@
 <html>
 <head><title>Edit Course</title></head>
 <body>
+<x-navbar />
 <h1>Edit Course</h1>
 
 @if($errors->any())

@@ -2,6 +2,7 @@
 <html>
 <head><title>Students</title></head>
 <body>
+<x-navbar />
 <h1>Students</h1>
 
 @if(session('success'))

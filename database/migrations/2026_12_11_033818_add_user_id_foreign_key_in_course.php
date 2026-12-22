@@ -6,23 +6,13 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
     public function up(): void
     {
-        Schema::table('courses', function (Blueprint $table) {
-            //
-        });
+        // Duplicate of 2026_12_11_034535_add_user_id_foreign_key_in_course.php; kept as no-op for migration history safety.
     }
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
-        Schema::table('courses', function (Blueprint $table) {
-            //
-        });
+        // No-op.
     }
 };
