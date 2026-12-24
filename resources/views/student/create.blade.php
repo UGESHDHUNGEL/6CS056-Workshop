@@ -1,52 +1,70 @@
-<!DOCTYPE html>
-<html>
-<head><title>Create Student</title></head>
-<body>
-<x-navbar />
-<h1>Create Student</h1>
+<x-layouts.app title="Create Student">
+    <div class="mx-auto w-full max-w-2xl">
+        <div class="rounded-xl border border-gray-200 bg-white p-5 shadow-sm sm:p-6 lg:p-8">
+            <h1 class="text-2xl font-bold text-gray-900">Create Student</h1>
 
-@if($errors->any())
-    <div style="color:red">
-        <h3>Please fix the following errors:</h3>
-        <ul>
-            @foreach($errors->all() as $error)
-                <li>{{ $error }}</li>
-            @endforeach
-        </ul>
+            @if($errors->any())
+                <div class="mb-6 mt-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700" role="alert">
+                    <h3 class="font-semibold text-red-800">Please fix the following errors:</h3>
+                    <ul class="mt-2 list-disc space-y-1 pl-5">
+                        @foreach($errors->all() as $error)
+                            <li>{{ $error }}</li>
+                        @endforeach
+                    </ul>
+                </div>
+            @endif
+
+            <form action="/students" method="POST" class="mt-6 space-y-5">
+                @csrf
+
+                <x-form-input
+                    id="name"
+                    name="name"
+                    label="Name"
+                    type="text"
+                    value="{{ old('name') }}"
+                />
+
+                <x-form-input
+                    id="email"
+                    name="email"
+                    label="Email"
+                    type="email"
+                    value="{{ old('email') }}"
+                />
+
+                <x-form-input
+                    id="phone"
+                    name="phone"
+                    label="Phone"
+                    type="text"
+                    value="{{ old('phone') }}"
+                />
+
+                <x-form-textarea
+                    id="address"
+                    name="address"
+                    label="Address"
+                    rows="3"
+                >{{ old('address') }}</x-form-textarea>
+
+                <x-form-input
+                    id="date_of_birth"
+                    name="date_of_birth"
+                    label="Date of Birth"
+                    type="date"
+                    value="{{ old('date_of_birth') }}"
+                />
+
+                <div class="flex flex-col gap-3 pt-2 sm:flex-row sm:items-center">
+                    <button type="submit" class="inline-flex cursor-pointer items-center justify-center rounded-md bg-blue-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2">
+                        Create Student
+                    </button>
+                    <a href="/students" class="inline-flex cursor-pointer items-center justify-center rounded-md border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 shadow-sm transition-colors hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-gray-400 focus:ring-offset-2">
+                        Back to Students
+                    </a>
+                </div>
+            </form>
+        </div>
     </div>
-@endif
-
-<form action="/students" method="POST">
-    @csrf
-
-    <div>
-        <label for="name">Name</label>
-        <input type="text" id="name" name="name" value="{{ old('name') }}">
-    </div><br>
-
-    <div>
-        <label for="email">Email</label>
-        <input type="email" id="email" name="email" value="{{ old('email') }}">
-    </div><br>
-
-    <div>
-        <label for="phone">Phone</label>
-        <input type="text" id="phone" name="phone" value="{{ old('phone') }}">
-    </div><br>
-
-    <div>
-        <label for="address">Address</label>
-        <textarea id="address" name="address">{{ old('address') }}</textarea>
-    </div><br>
-
-    <div>
-        <label for="date_of_birth">Date of Birth</label>
-        <input type="date" id="date_of_birth" name="date_of_birth" value="{{ old('date_of_birth') }}">
-    </div><br>
-
-    <button type="submit">Create Student</button>
-</form>
-<br>
-<a href="/students">Back to Students</a>
-</body>
-</html>
+</x-layouts.app>
